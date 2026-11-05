@@ -12,7 +12,24 @@ on:
 permissions:
   contents: write
 jobs:
+  # Create the release (and its tag) once, before the parallel builds upload to it.
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release v<version> if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists"
+          else
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "$VERSION" \
+              --notes "Church Quiz $VERSION — download the installer for your computer below."
+          fi
   build:
+    needs: prepare
     strategy:
       fail-fast: false
       matrix:
