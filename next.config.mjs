@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+// Plain JS (not .ts) so the desktop app can load it without the TypeScript compiler.
 
 /**
  * Two builds from one codebase:
@@ -8,13 +8,14 @@ import type { NextConfig } from "next";
 const isStatic = process.env.STATIC_EXPORT === "1";
 const basePath = isStatic ? process.env.BASE_PATH || "" : "";
 
-const nextConfig: NextConfig = {
-  ...(isStatic ? { output: "export" as const, trailingSlash: true, basePath, images: { unoptimized: true } } : {}),
+/** @type {import("next").NextConfig} */
+const nextConfig = {
+  ...(isStatic ? { output: "export", trailingSlash: true, basePath, images: { unoptimized: true } } : {}),
   env: {
     NEXT_PUBLIC_STATIC_EXPORT: isStatic ? "1" : "",
     NEXT_PUBLIC_BASE_PATH: basePath,
-    NEXT_PUBLIC_TEAM_APP_URL:
-      process.env.NEXT_PUBLIC_TEAM_APP_URL || "https://youssefbushra.github.io/Offline-Kahoot/team/",
+    // Public website (Vercel / GitHub Pages) that hosts the downloads, the guide and the team-leader app.
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "",
   },
   turbopack: {
     rules: {

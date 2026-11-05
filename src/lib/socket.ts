@@ -20,6 +20,8 @@ export function useConnected() {
     const off = () => setConnected(false);
     s.on("connect", on);
     s.on("disconnect", off);
+    // The socket may have connected before this effect subscribed: sync once now.
+    if (s.connected) on();
     return () => {
       s.off("connect", on);
       s.off("disconnect", off);

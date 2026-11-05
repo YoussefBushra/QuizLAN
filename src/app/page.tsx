@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MonitorPlay, PencilRuler, Smartphone, WifiOff, Users } from "lucide-react";
+import { BookOpen, MonitorPlay, PencilRuler, Smartphone, WifiOff, Users } from "lucide-react";
+import { Landing } from "@/components/site/landing";
 import { Stage } from "@/components/game/stage";
 import { TileShape } from "@/components/game/tiles";
 import { useI18n, type MessageKey } from "@/lib/i18n";
@@ -15,13 +16,20 @@ const CARDS: { href: string; icon: typeof MonitorPlay; title: MessageKey; desc: 
   { href: "/editor", icon: PencilRuler, title: "homeEditorTitle", desc: "homeEditorDesc", tile: 2, hostOnly: true },
   { href: "/host/offline", icon: WifiOff, title: "homeOfflineTitle", desc: "homeOfflineDesc", tile: 0, hostOnly: true },
   { href: "/team", icon: Users, title: "homeTeamTitle", desc: "homeTeamDesc", tile: 1 },
+  { href: "/docs", icon: BookOpen, title: "homeGuideTitle", desc: "homeGuideDesc", tile: 3 },
 ];
 
 const TILE_BG = ["bg-tile-0", "bg-tile-1", "bg-tile-2", "bg-tile-3"];
 
 export default function Home() {
+  // The public website (Vercel / GitHub Pages) shows the landing + download page instead of the host tools.
+  if (isStatic) return <Landing />;
+  return <HostHome />;
+}
+
+function HostHome() {
   const { t } = useI18n();
-  const cards = CARDS.filter((c) => !isStatic || !c.hostOnly);
+  const cards = CARDS;
   return (
     <Stage className="items-center px-4 pb-16">
       <section className="flex flex-col items-center gap-5 pt-10 pb-12 text-center sm:pt-16">
@@ -69,7 +77,7 @@ export default function Home() {
           </motion.div>
         ))}
       </div>
-      {!isStatic && <p className="mt-8 text-sm font-semibold text-white/60">{t("hostOnlyNote")}</p>}
+      <p className="mt-8 text-sm font-semibold text-white/60">{t("hostOnlyNote")}</p>
     </Stage>
   );
 }

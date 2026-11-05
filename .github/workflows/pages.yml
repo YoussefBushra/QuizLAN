@@ -1,10 +1,7 @@
-# Publishes the offline team-leader app to GitHub Pages so leaders can install it once
-# (with internet) and then use it with no network. Enable it under
-# Settings → Pages → Build and deployment → Source: "GitHub Actions".
-name: Team app (GitHub Pages)
+# Optional alternative to Vercel: publishes the website + team-leader app to GitHub Pages.
+# Enable Settings → Pages → Source: "GitHub Actions", then run this workflow manually.
+name: Website (GitHub Pages, optional)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

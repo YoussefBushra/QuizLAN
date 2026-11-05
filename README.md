@@ -14,14 +14,34 @@ The interface is in Arabic and English (with full right-to-left support), and wo
 
 ---
 
-## Quick start (host laptop)
+## For users (no technical knowledge needed)
 
-1. Install **Node.js 20 or newer** from <https://nodejs.org> (one time, needs internet).
-2. Download this project and double-click **`start-quiz.bat`** on Windows, or run `./start-quiz.sh` on macOS/Linux.
-   The first run installs and builds the app (needs internet once). After that it works offline.
-3. The host screen opens at <http://localhost:3000/host>. Put it on the projector and press **Fullscreen**.
+1. Open the **Church Quiz website** and click **Download for Windows** or **Download for Mac**.
+2. Install it, then open **Church Quiz** from the desktop or Applications.
+   The first time, Windows may say *"Windows protected your PC"*: click **More info → Run anyway**.
+   On a Mac, right-click the app → **Open** the first time.
+3. Read **How to use** on the website, or press **F1** in the app. It covers the hotspot, the live game and the offline contest, in Arabic and English.
 
-Or from a terminal:
+You only need internet to download it. After that everything works offline.
+
+## Publishing (for the maintainer)
+
+### Website on Vercel (landing page, downloads, guide, team-leader app)
+1. On <https://vercel.com>: **Add New → Project → Import** this GitHub repository.
+2. Leave the settings as they are. `vercel.json` already sets the build (`npm run build:static`, output `out/`).
+   Every push now deploys automatically, and pull requests get preview links.
+3. Copy the site address (e.g. `https://church-quiz.vercel.app`). On GitHub, go to **Settings → Secrets and variables → Actions → Variables**
+   and add `SITE_URL` with that address, so the desktop app's *Copy link* points to your site.
+   (Hosts can also type it on the *Offline contest → Share* screen.)
+
+### Desktop installers (GitHub Releases)
+1. Bump `"version"` in `package.json` (e.g. `1.0.1`) when you release an update.
+2. On GitHub: **Actions → Release desktop app → Run workflow**.
+   This builds `Church-Quiz-Setup.exe` (Windows) and `Church-Quiz-mac-arm64.dmg` / `Church-Quiz-mac-x64.dmg` (Mac)
+   and publishes them as the latest release. The website's download buttons always point to the latest release.
+3. The apps are not code-signed (free), so users see a one-time warning; the guide explains it.
+
+### Running from source (developers)
 
 ```bash
 npm install
@@ -35,7 +55,7 @@ npm run build
 npm start
 ```
 
-The console prints the addresses: the host screen and editor (`localhost`), and the address players join at (`http://192.168.x.x:3000/play`).
+Or run the desktop app from source with `npm run desktop`.
 
 > The host screen, editor and offline-contest tools only open **on the host laptop itself** (localhost),
 > so players on the Wi-Fi can't see the editor or a contest's start code. Set `ALLOW_REMOTE_HOST=1` to turn that off.
@@ -74,7 +94,6 @@ For when there is no Wi-Fi at all. Each team leader plays on their own phone, th
    - Or **Download pack file** and share the file. Leaders tap *Open pack file* in the team app.
    - Or, on the same Wi-Fi, leaders open `http://<laptop>:3000/team` and tap *Download from host laptop*.
 3. Leaders open the team app once while online and **Add to Home Screen**. From then on it opens without internet.
-   (This requires the GitHub Pages version; see below.)
 
 The questions are encrypted (AES-GCM, key derived from the start code), so **nobody can read them before the contest**.
 
@@ -95,13 +114,9 @@ The questions are encrypted (AES-GCM, key derived from the start code), so **nob
 > Verification makes cheating detectable, but it is not bank-grade: a determined teenager with developer tools
 > could, in theory, forge a result. For church competitions this is more than enough.
 
-### Installing the team app (GitHub Pages)
-The offline app needs HTTPS to install on phones, so it is published as a static site:
-1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Push to `main`. The *Team app (GitHub Pages)* workflow publishes it to
-   `https://<user>.github.io/<repo>/team/`.
-3. If your repository is somewhere else, set `NEXT_PUBLIC_TEAM_APP_URL` when building the host app so that
-   *Copy link* points to the right address.
+### Installing the team app
+The offline app needs HTTPS to install on phones, so it lives on the website (Vercel): `https://<your-site>/team/`.
+Leaders open it once with internet and **Add to Home Screen**; after that it opens with no network.
 
 ---
 
@@ -129,7 +144,9 @@ The rules live in `src/lib/engine.ts` and are shared by the server, the host and
 |---|---|
 | `npm run dev` | Dev server with hot reload (custom server + Next.js) |
 | `npm run build` / `npm start` | Production build / start (port `PORT`, default 3000) |
-| `npm run build:static` | Static team app in `out/` (set `BASE_PATH`, e.g. `/Offline-Kahoot`) |
+| `npm run build:static` | Static website + team app in `out/` (Vercel; set `BASE_PATH` for a sub-path host) |
+| `npm run desktop` | Build and open the desktop app (Electron) |
+| `npm run dist:win` / `dist:mac` / `dist:dir` | Build desktop installers locally (`release/`) |
 | `npm test` | Unit tests (scoring, timeline, pack crypto, game state machine) |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
 
@@ -137,7 +154,11 @@ The rules live in `src/lib/engine.ts` and are shared by the server, the host and
 @noble crypto (pure JS, so it works on plain-http LAN pages), Web Audio sound effects. Fonts are self-hosted (Montserrat and Cairo), so no CDN is needed.
 
 ```
-server.ts                 HTTP server: Next.js + JSON API + Socket.IO (host laptop)
+server.ts                 CLI entry (npm start) → src/server/start.ts
+src/server/start.ts       HTTP server: Next.js + JSON API + Socket.IO (host laptop)
+electron/main.ts          desktop app: starts the server in-process, opens a window
+src/app/docs/             user guide (src/content/docs.ts, English + Arabic)
+src/components/site/      website landing page + download buttons
 src/lib/engine.ts         shared scoring + offline timeline
 src/lib/game.ts           live game state machine
 src/lib/pack.ts           offline pack encryption + result verification

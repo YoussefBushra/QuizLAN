@@ -5,12 +5,40 @@ import { normalizeQuiz } from "./engine";
 import type { ContestPack } from "./pack";
 import type { Quiz, QuizSummary } from "./types";
 
-const DATA_DIR = path.resolve(process.env.DATA_DIR ?? path.join(process.cwd(), "data"));
-const dirs = {
-  quizzes: path.join(DATA_DIR, "quizzes"),
-  contests: path.join(DATA_DIR, "contests"),
-  results: path.join(DATA_DIR, "results"),
-};
+let dataDir = path.resolve(process.env.DATA_DIR ?? path.join(process.cwd(), "data"));
+
+function dirsFor(root: string) {
+  return {
+    quizzes: path.join(root, "quizzes"),
+    contests: path.join(root, "contests"),
+    results: path.join(root, "results"),
+  };
+}
+let dirs = dirsFor(dataDir);
+
+/** Point storage somewhere else (the desktop app uses the OS's per-user app-data folder). */
+export function setDataDir(dir: string) {
+  dataDir = path.resolve(dir);
+  dirs = dirsFor(dataDir);
+}
+
+export function getDataDir() {
+  return dataDir;
+}
+
+/** First run in a fresh data folder: copy the bundled sample quizzes in. */
+export async function seedSamples(samplesDir: string) {
+  await ensureDirs();
+  if ((await fs.readdir(dirs.quizzes)).some((n) => n.endsWith(".json"))) return;
+  if (path.resolve(samplesDir) === path.resolve(dirs.quizzes)) return;
+  let names: string[] = [];
+  try {
+    names = (await fs.readdir(samplesDir)).filter((n) => n.startsWith("sample-") && n.endsWith(".json"));
+  } catch {
+    return;
+  }
+  await Promise.all(names.map((n) => fs.copyFile(path.join(samplesDir, n), path.join(dirs.quizzes, n))));
+}
 
 const SAFE_ID = /^[a-z0-9-]{3,40}$/;
 

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Expand, Loader2, MonitorX, Play, Power, Users, Volume2, VolumeX, WifiOff } from "lucide-react";
+import { ArrowRight, Expand, HelpCircle, Loader2, MonitorX, Play, Power, Users, Volume2, VolumeX, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { Stage } from "@/components/game/stage";
 import { AnswerBars, AnswerTile } from "@/components/game/tiles";
@@ -12,6 +12,7 @@ import { Podium } from "@/components/game/podium";
 import { QR } from "@/components/game/qr";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/lib/i18n";
 import type { HostView, ServerInfo } from "@/lib/protocol";
@@ -395,11 +396,15 @@ function Boards({ view }: { view: HostView }) {
 
 function Lobby({ view, info, onStart }: { view: HostView; info: ServerInfo | null; onStart: () => void }) {
   const { t } = useI18n();
-  const joinUrl = `${info?.primaryUrl ?? ""}/play`;
+  // The laptop may be on several networks; the host can pick which address the QR code uses.
+  const [picked, setPicked] = useState<string | null>(null);
+  const base = picked && info?.urls.includes(picked) ? picked : (info?.primaryUrl ?? "");
+  const joinUrl = `${base}/play`;
   const pretty = joinUrl.replace(/^https?:\/\//, "");
+  const others = (info?.urls ?? []).filter((u) => u !== base);
   return (
     <div className="grid flex-1 gap-8 lg:grid-cols-[auto_1fr]">
-      <div className="flex flex-col items-center gap-5 self-start rounded-3xl bg-white p-6 text-foreground shadow-2xl lg:w-[380px]">
+      <div className="flex flex-col items-center gap-4 self-start rounded-3xl bg-white p-6 text-foreground shadow-2xl lg:w-[380px]">
         <h1 dir="auto" className="text-center text-2xl font-black">
           {view.quizTitle}
         </h1>
@@ -410,7 +415,24 @@ function Lobby({ view, info, onStart }: { view: HostView; info: ServerInfo | nul
         {info?.urls.length === 0 && <p className="text-center text-sm font-bold text-destructive">{t("noNetworkFound")}</p>}
         <p className="text-sm font-semibold text-muted-foreground">{t("orScan")}</p>
         {info && <QR value={joinUrl} size={240} />}
-        <p className="text-center text-xs text-muted-foreground">{t("stayConnected")}</p>
+        {others.length > 0 && (
+          <div className="flex w-full flex-col items-center gap-1.5 text-xs">
+            <span className="font-semibold text-muted-foreground">{t("otherAddresses")}</span>
+            <div className="flex flex-wrap justify-center gap-1.5">
+              {others.map((u) => (
+                <button
+                  key={u}
+                  dir="ltr"
+                  onClick={() => setPicked(u)}
+                  className="rounded-lg bg-secondary px-2 py-1 font-bold text-secondary-foreground hover:bg-primary hover:text-white"
+                >
+                  {u.replace(/^https?:\/\//, "")}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <ConnectHelp />
       </div>
       <div className="flex flex-col gap-5">
         <div className="flex items-center justify-between gap-4">
@@ -455,5 +477,39 @@ function Lobby({ view, info, onStart }: { view: HostView; info: ServerInfo | nul
         )}
       </div>
     </div>
+  );
+}
+
+/** "Players can't connect?" checklist for non-technical hosts. */
+function ConnectHelp() {
+  const { t } = useI18n();
+  const steps = [t("connectStep1"), t("connectStep2"), t("connectStep3"), t("connectStep4")];
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <HelpCircle /> {t("cantConnect")}
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t("cantConnect")}</DialogTitle>
+          <DialogDescription>{t("connectIntro")}</DialogDescription>
+        </DialogHeader>
+        <ol className="flex flex-col gap-3">
+          {steps.map((s, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm font-black text-primary-foreground">
+                {i + 1}
+              </span>
+              <span className="pt-0.5 font-semibold">{s}</span>
+            </li>
+          ))}
+        </ol>
+        <Link href="/docs#help" className="text-sm font-bold text-primary hover:underline">
+          {t("homeGuideTitle")} →
+        </Link>
+      </DialogContent>
+    </Dialog>
   );
 }

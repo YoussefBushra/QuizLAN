@@ -1,0 +1,38 @@
+# Builds the desktop installers and publishes them as a GitHub Release.
+# Run it from GitHub: Actions → "Release desktop app" → Run workflow
+# (or push a tag like v1.0.1). The website's download buttons always point to the latest release.
+#
+# Optional: set a repository variable SITE_URL (Settings → Secrets and variables → Actions → Variables)
+# to your website address, e.g. https://church-quiz.vercel.app, so the app's "Copy link" uses it.
+name: Release desktop app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: --win --x64
+          - os: macos-latest
+            args: --mac --arm64
+          - os: macos-15-intel
+            args: --mac --x64
+    runs-on: ${{ matrix.os }}
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:desktop
+      - run: npx electron-builder ${{ matrix.args }} --publish always

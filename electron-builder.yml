@@ -1,0 +1,61 @@
+# Desktop installers for the host laptop (Windows .exe, macOS .dmg).
+appId: org.churchquiz.app
+productName: Church Quiz
+copyright: Church Quiz
+directories:
+  output: release
+  buildResources: build
+# Next.js reads .next/ from disk at runtime, so the app is not packed into an asar archive.
+asar: false
+files:
+  - package.json
+  - next.config.mjs
+  - dist-electron/**
+  - .next/**
+  - "!.next/cache/**"
+  - "!.next/dev/**"
+  - public/**
+  - build/icon.png
+  - data/quizzes/sample-*.json
+  # Not needed at runtime (the app is pre-built): compiler binaries and image tools.
+  - "!node_modules/@next/swc-*/**"
+  - "!node_modules/@img/**"
+  - "!node_modules/sharp/**"
+extraMetadata:
+  main: dist-electron/main.js
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Church Quiz
+  include: build/installer.nsh
+  artifactName: Church-Quiz-Setup.${ext}
+mac:
+  # One .dmg per chip (built on matching GitHub runners): Church-Quiz-mac-arm64.dmg / Church-Quiz-mac-x64.dmg
+  target: [dmg]
+  category: public.app-category.education
+  icon: build/icon.png
+  # Not notarized (free). "-" = ad-hoc signature, which Apple-chip Macs require to launch at all;
+  # users open it the first time with right-click → Open (see the guide).
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  artifactName: Church-Quiz-mac-${arch}.${ext}
+dmg:
+  title: Church Quiz
+linux:
+  target: [AppImage]
+  category: Education
+  artifactName: Church-Quiz.${ext}
+publish:
+  provider: github
+  owner: YoussefBushra
+  repo: Offline-Kahoot
+  releaseType: release

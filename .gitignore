@@ -18,7 +18,7 @@
 /out/
 
 # production
-/build
+# /build is used for desktop installer resources (icon, NSIS script) and is committed
 
 # misc
 .DS_Store
@@ -43,3 +43,7 @@ next-env.d.ts
 # app data created at runtime (quizzes you write are kept; contests & results are local)
 /data/contests/
 /data/results/
+
+# desktop builds
+/dist-electron/
+/release/

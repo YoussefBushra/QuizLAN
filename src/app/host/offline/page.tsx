@@ -38,6 +38,7 @@ import { buildSchedule, positionAt, scheduleDuration } from "@/lib/engine";
 import { useI18n } from "@/lib/i18n";
 import { decodeResult, verifyCode, verifyResult, type ContestPack } from "@/lib/pack";
 import { teamLink } from "@/lib/packlink";
+import { SITE_URL } from "@/lib/site";
 import type { ServerInfo } from "@/lib/protocol";
 import type { Quiz, QuizSummary } from "@/lib/types";
 import { sfx, unlockAudio } from "@/lib/sound";
@@ -62,7 +63,6 @@ interface Contest {
   quiz?: Quiz | null;
 }
 
-const TEAM_APP_URL = process.env.NEXT_PUBLIC_TEAM_APP_URL ?? "";
 
 export default function OfflineHostPage() {
   const { t } = useI18n();
@@ -271,7 +271,23 @@ function ContestView({ packId, onBack }: { packId: string; onBack: () => void })
 
 function ShareTab({ contest, info }: { contest: Contest; info: ServerInfo | null }) {
   const { t } = useI18n();
-  const link = useMemo(() => teamLink(TEAM_APP_URL, contest.pack), [contest.pack]);
+  // The website that hosts the team app. Defaults to the configured site; editable and remembered.
+  const [site, setSite] = useState(SITE_URL);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("cq-site-url");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore saved setting after hydration
+      if (saved) setSite(saved);
+    } catch {}
+  }, []);
+  const saveSite = (v: string) => {
+    setSite(v);
+    try {
+      localStorage.setItem("cq-site-url", v);
+    } catch {}
+  };
+  const appUrl = site ? `${site.replace(/\/+$/, "")}/team/` : "";
+  const link = useMemo(() => (appUrl ? teamLink(appUrl, contest.pack) : ""), [appUrl, contest.pack]);
   const lanTeamUrl = info ? `${info.primaryUrl}/team` : "";
   const qrFriendly = link.length < 600; // longer links make QR codes too dense to scan; share them by message instead
 
@@ -291,9 +307,19 @@ function ShareTab({ contest, info }: { contest: Contest; info: ServerInfo | null
         <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-6 text-foreground shadow-xl">
           <h2 className="text-xl font-black">{t("teamAppLink")}</h2>
           <p className="text-center text-sm text-muted-foreground">{t("installHint")}</p>
-          {qrFriendly ? <QR value={link} size={230} /> : <QR value={TEAM_APP_URL} size={230} />}
+          <div className="grid w-full gap-1.5">
+            <Label htmlFor="site">{t("websiteAddress")}</Label>
+            <Input
+              id="site"
+              dir="ltr"
+              placeholder="https://church-quiz.vercel.app"
+              value={site}
+              onChange={(e) => saveSite(e.target.value.trim())}
+            />
+          </div>
+          {appUrl && (qrFriendly ? <QR value={link} size={230} /> : <QR value={appUrl} size={230} />)}
           <div className="flex flex-wrap justify-center gap-2">
-            <Button onClick={() => copy(link)}>
+            <Button disabled={!link} onClick={() => copy(link)}>
               <Copy /> {t("copyLink")}
             </Button>
             <Button
