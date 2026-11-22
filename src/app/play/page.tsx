@@ -9,7 +9,7 @@ import { TimeBar, useMsLeft } from "@/components/game/countdown";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useI18n } from "@/lib/i18n";
+import { translateError, useI18n } from "@/lib/i18n";
 import type { PlayerView } from "@/lib/protocol";
 import { emitAck, getSocket, useConnected } from "@/lib/socket";
 import { burst, celebrate } from "@/lib/confetti";
@@ -47,6 +47,10 @@ export default function PlayPage() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<number | null>(null);
   const meRef = useRef<Saved | null>(null);
+  const tRef = useRef(t);
+  useEffect(() => {
+    tRef.current = t;
+  });
 
   useEffect(() => {
     const s = loadSaved();
@@ -66,7 +70,7 @@ export default function PlayPage() {
       save(next);
       sfx.join();
     } catch (e) {
-      setError((e as Error).message);
+      setError(translateError((e as Error).message, tRef.current));
       if (s.joined) {
         const next = { ...s, joined: false };
         meRef.current = next;
@@ -142,7 +146,7 @@ export default function PlayPage() {
       await emitAck("player:answer", { qIndex: view.qIndex, choice });
     } catch (e) {
       setPending(null);
-      toast.error((e as Error).message);
+      toast.error(translateError((e as Error).message, t));
     }
   };
 

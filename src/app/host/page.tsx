@@ -83,7 +83,7 @@ export default function HostPage() {
 
   const controls = (
     <>
-      <Button size="icon" variant="glass" onClick={toggleMute} title="Sound">
+      <Button size="icon" variant="glass" onClick={toggleMute} title={t("sound")}>
         {muted ? <VolumeX /> : <Volume2 />}
       </Button>
       <Button

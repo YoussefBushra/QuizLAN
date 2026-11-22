@@ -1,11 +1,11 @@
 /**
  * Church Quiz server: one process on the host laptop that serves
  *  - the Next.js UI (host screen, player page, editor, offline team app),
- *  - a small JSON API (quizzes, offline contests, results),
+ *  - a small JSON API (quizzes, results),
  *  - Socket.IO for the live LAN game.
  *
  * Admin/host actions are only accepted from the laptop itself (localhost), so a
- * player on the Wi-Fi can't open the editor or read an offline contest's start code.
+ * player on the Wi-Fi can't open the editor or control the game.
  * Set ALLOW_REMOTE_HOST=1 to lift that restriction.
  */
 import { createServer } from "node:http";
@@ -15,8 +15,6 @@ import express, { type NextFunction, type Request, type Response } from "express
 import next from "next";
 import { Server as IOServer, type Socket } from "socket.io";
 import { Game } from "../lib/game";
-import { DEFAULT_TIMING } from "../lib/engine";
-import { createPack, generateStartCode } from "../lib/pack";
 import type { Ack, JoinRequest, ServerInfo } from "../lib/protocol";
 import * as store from "../lib/store";
 
@@ -174,68 +172,6 @@ function buildApi() {
   api.post("/quizzes", hostOnly, wrap(async (req, res) => res.json(await store.saveQuiz({ ...req.body, id: undefined }))));
   api.delete("/quizzes/:id", hostOnly, wrap(async (req, res) => res.json(await store.deleteQuiz(String(req.params.id)))));
 
-  // Offline contests (host only — they contain the start code)
-  api.get("/contests", hostOnly, wrap(async (_req, res) => res.json(await store.listContests())));
-  api.post(
-    "/contests",
-    hostOnly,
-    wrap(async (req, res) => {
-      const quiz = await store.getQuiz(String(req.body?.quizId ?? ""));
-      if (!quiz) throw new Error("Quiz not found");
-      const timing = {
-        readySeconds: Number(req.body?.readySeconds) || DEFAULT_TIMING.readySeconds,
-        revealSeconds: Number(req.body?.revealSeconds) || DEFAULT_TIMING.revealSeconds,
-      };
-      const startCode = generateStartCode();
-      const pack = await createPack(quiz, startCode, timing);
-      const contest: store.Contest = {
-        packId: pack.packId,
-        quizId: quiz.id,
-        title: quiz.title,
-        startCode,
-        createdAt: Date.now(),
-        pack,
-        results: [],
-      };
-      await store.saveContest(contest);
-      return res.json(contest);
-    }),
-  );
-  api.get(
-    "/contests/:id",
-    hostOnly,
-    wrap(async (req, res) => {
-      const c = await store.getContest(String(req.params.id));
-      if (!c) return res.status(404).json({ error: "Not found" });
-      const quiz = await store.getQuiz(c.quizId);
-      return res.json({ ...c, quiz });
-    }),
-  );
-  api.put(
-    "/contests/:id/results",
-    hostOnly,
-    wrap(async (req, res) => {
-      const c = await store.getContest(String(req.params.id));
-      if (!c) return res.status(404).json({ error: "Not found" });
-      c.results = Array.isArray(req.body) ? req.body : [];
-      await store.saveContest(c);
-      return res.json(c);
-    }),
-  );
-  api.delete("/contests/:id", hostOnly, wrap(async (req, res) => res.json(await store.deleteContest(String(req.params.id)))));
-
-  // Public: team leaders download the encrypted pack (useless without the start code).
-  api.get(
-    "/packs/:id",
-    wrap(async (req, res) => {
-      const id = String(req.params.id);
-      const c = id === "latest" ? (await store.listContests())[0] : await store.getContest(id);
-      if (!c) return res.status(404).json({ error: "No offline contest has been created yet" });
-      res.setHeader("Content-Disposition", `attachment; filename="${c.packId}.quizpack.json"`);
-      return res.json(c.pack);
-    }),
-  );
-
   api.get("/results", hostOnly, wrap(async (_req, res) => res.json(await store.listGameResults())));
   return api;
 }
@@ -247,7 +183,7 @@ export interface StartOptions {
   port?: number;
   /** Folder that contains the Next.js app (.next, public). */
   dir?: string;
-  /** Folder for quizzes, contests and results. */
+  /** Folder for quizzes and results. */
   dataDir?: string;
   dev?: boolean;
   allowRemoteHost?: boolean;

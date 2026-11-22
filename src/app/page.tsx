@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BookOpen, MonitorPlay, PencilRuler, Smartphone, WifiOff, Users } from "lucide-react";
+import { BookOpen, MonitorPlay, PencilRuler, Smartphone } from "lucide-react";
 import { Landing } from "@/components/site/landing";
 import { Stage } from "@/components/game/stage";
 import { TileShape } from "@/components/game/tiles";
@@ -14,9 +14,7 @@ const CARDS: { href: string; icon: typeof MonitorPlay; title: MessageKey; desc: 
   { href: "/host", icon: MonitorPlay, title: "homeHostTitle", desc: "homeHostDesc", tile: 1, hostOnly: true },
   { href: "/play", icon: Smartphone, title: "homePlayTitle", desc: "homePlayDesc", tile: 3, hostOnly: true },
   { href: "/editor", icon: PencilRuler, title: "homeEditorTitle", desc: "homeEditorDesc", tile: 2, hostOnly: true },
-  { href: "/host/offline", icon: WifiOff, title: "homeOfflineTitle", desc: "homeOfflineDesc", tile: 0, hostOnly: true },
-  { href: "/team", icon: Users, title: "homeTeamTitle", desc: "homeTeamDesc", tile: 1 },
-  { href: "/docs", icon: BookOpen, title: "homeGuideTitle", desc: "homeGuideDesc", tile: 3 },
+  { href: "/docs", icon: BookOpen, title: "homeGuideTitle", desc: "homeGuideDesc", tile: 0 },
 ];
 
 const TILE_BG = ["bg-tile-0", "bg-tile-1", "bg-tile-2", "bg-tile-3"];

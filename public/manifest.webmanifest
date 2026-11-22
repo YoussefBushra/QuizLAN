@@ -1,8 +1,8 @@
 {
-  "name": "Church Quiz — Team app",
+  "name": "Church Quiz",
   "short_name": "Church Quiz",
-  "description": "Play church quiz contests offline.",
-  "start_url": "./team/",
+  "description": "Live quiz competitions for church — no internet needed.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#2a1458",

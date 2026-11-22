@@ -1,8 +1,7 @@
-/** Tiny JSON-file storage in ./data (quizzes, offline contests, results). Server-only. */
+/** Tiny JSON-file storage in ./data (quizzes and results). Server-only. */
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { normalizeQuiz } from "./engine";
-import type { ContestPack } from "./pack";
 import type { Quiz, QuizSummary } from "./types";
 
 let dataDir = path.resolve(process.env.DATA_DIR ?? path.join(process.cwd(), "data"));
@@ -10,7 +9,6 @@ let dataDir = path.resolve(process.env.DATA_DIR ?? path.join(process.cwd(), "dat
 function dirsFor(root: string) {
   return {
     quizzes: path.join(root, "quizzes"),
-    contests: path.join(root, "contests"),
     results: path.join(root, "results"),
   };
 }
@@ -103,42 +101,6 @@ export async function saveQuiz(input: unknown): Promise<Quiz> {
 
 export async function deleteQuiz(id: string) {
   await fs.rm(file(dirs.quizzes, id), { force: true });
-}
-
-/* ---------------- offline contests ---------------- */
-
-export interface StoredTeamResult {
-  team: string;
-  score: number;
-  correct: number | null;
-  verified: "full" | "code" | "manual";
-  at: number;
-}
-
-export interface Contest {
-  packId: string;
-  quizId: string;
-  title: string;
-  startCode: string;
-  createdAt: number;
-  pack: ContestPack;
-  results: StoredTeamResult[];
-}
-
-export async function saveContest(c: Contest) {
-  await writeJson(file(dirs.contests, c.packId), c);
-}
-
-export async function getContest(packId: string): Promise<Contest | null> {
-  return readJson<Contest>(file(dirs.contests, packId));
-}
-
-export async function listContests(): Promise<Contest[]> {
-  return (await listJson<Contest>(dirs.contests)).sort((a, b) => b.createdAt - a.createdAt);
-}
-
-export async function deleteContest(packId: string) {
-  await fs.rm(file(dirs.contests, packId), { force: true });
 }
 
 /* ---------------- LAN game results ---------------- */

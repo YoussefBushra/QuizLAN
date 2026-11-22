@@ -26,37 +26,41 @@ function go(p: string) {
 
 function buildMenu() {
   const isMac = process.platform === "darwin";
+  const ar = app.getLocale().toLowerCase().startsWith("ar");
+  const L = (en: string, arabic: string) => (ar ? arabic : en);
   const template: MenuItemConstructorOptions[] = [
     ...(isMac ? [{ role: "appMenu" as const }] : []),
     {
-      label: "Quiz",
+      label: L("Quiz", "المسابقة"),
       submenu: [
-        { label: "Home", accelerator: "CmdOrCtrl+H", click: () => go("/") },
-        { label: "Host a live game", accelerator: "CmdOrCtrl+L", click: () => go("/host") },
-        { label: "Quiz editor", accelerator: "CmdOrCtrl+E", click: () => go("/editor") },
-        { label: "Offline contest", accelerator: "CmdOrCtrl+O", click: () => go("/host/offline") },
+        { label: L("Home", "الرئيسية"), accelerator: "CmdOrCtrl+H", click: () => go("/") },
+        { label: L("Host a live game", "ابدأ مسابقة مباشرة"), accelerator: "CmdOrCtrl+L", click: () => go("/host") },
+        { label: L("Quiz editor", "محرر الأسئلة"), accelerator: "CmdOrCtrl+E", click: () => go("/editor") },
         { type: "separator" },
-        { label: "Open data folder", click: () => void shell.openPath(path.join(app.getPath("userData"), "data")) },
+        {
+          label: L("Open data folder", "افتح فولدر البيانات"),
+          click: () => void shell.openPath(path.join(app.getPath("userData"), "data")),
+        },
         { type: "separator" },
-        isMac ? { role: "close" } : { role: "quit", label: "Quit" },
+        isMac ? { role: "close" } : { role: "quit", label: L("Quit", "خروج") },
       ],
     },
     {
-      label: "View",
+      label: L("View", "العرض"),
       submenu: [
-        { role: "togglefullscreen", label: "Fullscreen (projector)", accelerator: "F11" },
-        { role: "resetZoom" },
-        { role: "zoomIn" },
-        { role: "zoomOut" },
+        { role: "togglefullscreen", label: L("Fullscreen (projector)", "ملء الشاشة (للبروجكتور)"), accelerator: "F11" },
+        { role: "resetZoom", label: L("Actual size", "الحجم الأصلي") },
+        { role: "zoomIn", label: L("Zoom in", "تكبير") },
+        { role: "zoomOut", label: L("Zoom out", "تصغير") },
         { type: "separator" },
-        { role: "reload" },
+        { role: "reload", label: L("Reload", "تحديث") },
       ],
     },
     {
-      label: "Help",
+      label: L("Help", "مساعدة"),
       submenu: [
-        { label: "How to use (guide)", accelerator: "F1", click: () => go("/docs") },
-        { label: `Version ${app.getVersion()}`, enabled: false },
+        { label: L("How to use (guide)", "طريقة الاستخدام (الدليل)"), accelerator: "F1", click: () => go("/docs") },
+        { label: `${L("Version", "الإصدار")} ${app.getVersion()}`, enabled: false },
       ],
     },
   ];

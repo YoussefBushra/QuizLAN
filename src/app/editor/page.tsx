@@ -166,9 +166,9 @@ export default function EditorPage() {
   }, [refresh]);
 
   const open = async (id: string) => {
-    if (dirty && !confirm("Discard unsaved changes?")) return;
+    if (dirty && !confirm(t("discardChanges"))) return;
     const r = await fetch(`/api/quizzes/${id}`);
-    if (!r.ok) return toast.error("Could not open quiz");
+    if (!r.ok) return toast.error(t("couldNotOpen"));
     setQuiz(padChoices(await r.json()));
     setDirty(false);
   };
@@ -245,7 +245,7 @@ export default function EditorPage() {
           <Button
             size="lg"
             onClick={() => {
-              if (dirty && !confirm("Discard unsaved changes?")) return;
+              if (dirty && !confirm(t("discardChanges"))) return;
               setQuiz(blankQuiz());
               setDirty(false);
             }}
@@ -298,7 +298,7 @@ export default function EditorPage() {
               e.target.value = "";
               if (!f) return;
               const qs = csvToQuestions(await f.text());
-              if (!qs.length) return toast.error("No questions found in that file");
+              if (!qs.length) return toast.error(t("noQuestionsInFile"));
               update((q) => ({
                 ...q,
                 title: q.title || f.name.replace(/\.csv$/i, ""),
@@ -394,9 +394,6 @@ export default function EditorPage() {
           <div className="flex gap-3 pb-10 text-sm font-bold">
             <Link href="/host" className="text-primary hover:underline">
               → {t("homeHostTitle")}
-            </Link>
-            <Link href="/host/offline" className="text-primary hover:underline">
-              → {t("homeOfflineTitle")}
             </Link>
           </div>
         </section>
@@ -502,7 +499,7 @@ function QuestionEditor({
               </button>
               <Input
                 dir="auto"
-                placeholder={`${t("answer")} ${"ABCD"[ci]}${ci >= 2 ? " (optional)" : ""}`}
+                placeholder={`${t("answer")} ${"ABCD"[ci]}${ci >= 2 ? ` (${t("optional")})` : ""}`}
                 value={c}
                 onChange={(e) => {
                   const choices = [...q.choices];
