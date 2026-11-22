@@ -103,7 +103,7 @@ function Section({ section: s, index }: { section: DocSection; index: number }) 
       {s.intro && <p className="mb-4 font-medium text-muted-foreground">{tr(s.intro)}</p>}
       {s.id === "install" && isStatic && (
         <div className="stage mb-6 rounded-3xl p-5 print:hidden">
-          <Downloads showTeam={false} />
+          <Downloads />
         </div>
       )}
       {s.steps && <Steps steps={s.steps} />}

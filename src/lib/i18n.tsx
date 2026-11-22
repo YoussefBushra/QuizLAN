@@ -252,7 +252,7 @@ const ar: Messages = {
   noNetworkFound: "لا توجد شبكة واي فاي. وصّل اللابتوب بالراوتر أو نقطة الاتصال.",
   kick: "إزالة",
   otherAddresses: "اللابتوب على أكثر من شبكة؟ استخدم العنوان المطابق لنقطة الاتصال:",
-  cantConnect: "المتسابقون لا يستطيعون الاتصال؟",
+  cantConnect: "المتسابقين مش عارفين يدخلوا؟",
   connectIntro: "راجع هذه النقاط الأربع — غالباً تحل المشكلة.",
   connectStep1: "الهاتف متصل بنفس الواي فاي / نقطة الاتصال التي عليها هذا اللابتوب.",
   connectStep2: "بيانات الهاتف مغلقة.",
@@ -362,8 +362,11 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
+/** The public website opens in Arabic; elsewhere follow the device language. */
+const SITE_DEFAULT: Lang | null = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? "ar" : null;
+
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>(SITE_DEFAULT ?? "en");
 
   useEffect(() => {
     let saved: string | null = null;
@@ -371,7 +374,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       saved = localStorage.getItem("cq-lang");
     } catch {}
     const initial: Lang =
-      saved === "ar" || saved === "en" ? saved : navigator.language?.startsWith("ar") ? "ar" : "en";
+      saved === "ar" || saved === "en"
+        ? saved
+        : (SITE_DEFAULT ?? (navigator.language?.startsWith("ar") ? "ar" : "en"));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from localStorage after hydration
     setLangState(initial);
   }, []);

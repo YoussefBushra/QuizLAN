@@ -34,6 +34,18 @@ You only need internet to download it. After that everything works offline.
    and add `SITE_URL` with that address, so the desktop app's *Copy link* points to your site.
    (Hosts can also type it on the *Offline contest → Share* screen.)
 
+### Contact form (on the website)
+The form on the home page posts to a small Vercel function (`api/contact.ts`) that emails you each message via
+[Resend](https://resend.com) (free tier is enough). Your email address is never in the website's code.
+1. Create a free Resend account and an API key.
+2. In Vercel → your project → **Settings → Environment Variables**, add:
+   - `RESEND_API_KEY` — the key from Resend
+   - `CONTACT_TO_EMAIL` — the inbox that should receive messages (with Resend's test sender this must be the email you signed up with)
+   - `CONTACT_FROM_EMAIL` *(optional)* — e.g. `Church Quiz <hello@your-domain.com>` once you verify a domain in Resend
+3. Redeploy. Until these are set, the form politely says it couldn't send.
+
+Replies go straight to the visitor (their address is set as *reply-to*). Bots are filtered with a hidden field and a minimum fill time.
+
 ### Desktop installers (GitHub Releases)
 1. Bump `"version"` in `package.json` (e.g. `1.0.1`) when you release an update.
 2. On GitHub: **Actions → Release desktop app → Run workflow**.

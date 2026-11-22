@@ -12,13 +12,24 @@ import { I18nProvider } from "@/lib/i18n";
 import { Toaster } from "@/components/ui/sonner";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// The public website is Arabic-first (Egyptian audience); the desktop app keeps the device language.
+const isSite = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 export const metadata: Metadata = {
-  title: "Church Quiz",
-  description: "Live quiz competitions for church — works without internet.",
+  title: isSite ? "مسابقات الكنيسة — مسابقات تفاعلية من غير إنترنت" : "Church Quiz",
+  description: isSite
+    ? "برنامج مجاني لمسابقات تفاعلية في الكنيسة زي كاهوت: المتسابقين بيجاوبوا من موبايلاتهم على واي فاي محلي، من غير إنترنت."
+    : "Live quiz competitions for church — works without internet.",
   manifest: `${base}/manifest.webmanifest`,
-  icons: { apple: `${base}/icon-192.png` },
-  appleWebApp: { capable: true, title: "Church Quiz", statusBarStyle: "black-translucent" },
+  icons: {
+    icon: [
+      { url: `${base}/favicon.ico`, sizes: "48x48" },
+      { url: `${base}/icon.svg`, type: "image/svg+xml" },
+    ],
+    shortcut: `${base}/favicon.ico`,
+    apple: `${base}/apple-touch-icon.png`,
+  },
+  appleWebApp: { capable: true, title: isSite ? "مسابقات الكنيسة" : "Church Quiz", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -30,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang={isSite ? "ar" : "en"} dir={isSite ? "rtl" : "ltr"} suppressHydrationWarning>
       <body className="min-h-dvh">
         <I18nProvider>
           {children}
