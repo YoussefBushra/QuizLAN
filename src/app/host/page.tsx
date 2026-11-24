@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Expand, HelpCircle, Loader2, MonitorX, Play, Power, Users, Volume2, VolumeX, WifiOff } from "lucide-react";
+import { ArrowRight, Expand, HelpCircle, Loader2, MonitorX, Play, Power, Trophy, Users, Volume2, VolumeX, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { Stage } from "@/components/game/stage";
 import { AnswerBars, AnswerTile } from "@/components/game/tiles";
@@ -94,6 +94,21 @@ export default function HostPage() {
       >
         <Expand />
       </Button>
+      {view && view.phase !== "podium" && view.phase !== "lobby" && (
+        <Button
+          size="sm"
+          variant="glass"
+          title={t("finishNowHint")}
+          onClick={() => {
+            if (confirm(t("confirmFinishNow"))) {
+              unlockAudio();
+              getSocket().emit("host:finish");
+            }
+          }}
+        >
+          <Trophy /> <span className="max-md:hidden">{t("finishNow")}</span>
+        </Button>
+      )}
       {view && view.phase !== "podium" && (
         <Button
           size="icon"
@@ -365,7 +380,7 @@ function HostGame({
             </div>
             {view.leaderboard.length > 3 && (
               <div className="w-full pt-4 opacity-90">
-                <Leaderboard entries={view.leaderboard.slice(3)} limit={20} pts={t("pts")} highlightFirst={false} />
+                <Leaderboard entries={view.leaderboard.slice(3)} limit={20} pts={t("pts")} highlightFirst={false} animateChanges={false} />
               </div>
             )}
           </div>

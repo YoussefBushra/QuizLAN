@@ -25,6 +25,8 @@ export interface RankedEntry {
 export interface TeamEntry {
   team: string;
   score: number;
+  /** Team score before the last question (for the reorder animation). */
+  prevScore: number;
   members: number;
   rank: number;
 }

@@ -203,6 +203,16 @@ export class Game {
     this.onChange();
   }
 
+  /**
+   * Host ends the contest early (at any question) and jumps straight to the final podium.
+   * A question that is still open is closed first, so answers already given still count.
+   */
+  finishNow() {
+    if (this.phase === "podium") return;
+    if (this.phase === "question" || this.phase === "ready") this.closeQuestion();
+    this.finish();
+  }
+
   private finish() {
     this.clearTimer();
     this.phase = "podium";
@@ -254,9 +264,10 @@ export class Game {
         team,
         members: members.length,
         score: Math.round(members.reduce((s, m) => s + m.score, 0) / members.length),
+        prevScore: Math.round(members.reduce((s, m) => s + m.score - m.lastPoints, 0) / members.length),
         rank: 0,
       }))
-      .sort((a, b) => b.score - a.score);
+      .sort((a, b) => b.score - a.score || a.team.localeCompare(b.team));
     teams.forEach((t, i) => (t.rank = i > 0 && teams[i - 1].score === t.score ? teams[i - 1].rank : i + 1));
     return teams;
   }

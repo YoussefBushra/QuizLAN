@@ -254,11 +254,64 @@ export const DOCS: DocSection[] = [
           ar: "اضغط «التالي» (أو المسطرة) علشان تعرض الإجابة، وبعدها لوحة الصدارة، وبعدها السؤال اللي بعده. وفي الآخر هتظهر منصة التتويج بالفايزين.",
         },
       },
+      {
+        text: {
+          en: "Short on time? Click “Finish & show winners” at the top at any question to skip the rest and go straight to the final leaderboard. Answers already given still count.",
+          ar: "الوقت ضيق؟ في أي سؤال اضغط «إنهاء وإعلان الفايزين» اللي فوق، وهتروح على النتيجة النهائية على طول من غير باقي الأسئلة. الإجابات اللي اتقالت بتتحسب عادي.",
+        },
+      },
     ],
     tip: {
       en: "If a phone locks or disconnects, the player just opens the page again — their score is kept.",
       ar: "لو موبايل حد اتقفل أو فصل، يفتح الصفحة تاني ويكمّل، ونقطه محفوظة.",
     },
+  },
+  {
+    id: "scoring",
+    icon: "check",
+    title: { en: "How scores are calculated", ar: "النقط بتتحسب إزاي؟" },
+    steps: [
+      {
+        text: {
+          en: "A correct answer earns up to 1000 points (2000 for a “Double points” question).",
+          ar: "الإجابة الصح بتاخد لحد ١٠٠٠ نقطة (و٢٠٠٠ لو السؤال عليه «نقاط مضاعفة»).",
+        },
+      },
+      {
+        text: {
+          en: "The faster you answer, the more you get: answering instantly gives the full points, answering at the last second gives half. In between, it goes down evenly.",
+          ar: "كل ما تجاوب أسرع تاخد نقط أكتر: لو جاوبت على طول تاخد النقط كاملة، ولو جاوبت في آخر ثانية تاخد النص، وما بينهم بتقل بالتدريج.",
+        },
+        note: {
+          en: "Example: a 20-second question answered correctly after 5 seconds = 1000 × (1 − ½ × 5/20) = 875 points.",
+          ar: "مثال: سؤال وقته ٢٠ ثانية وجاوبت صح بعد ٥ ثواني = ١٠٠٠ × (١ − ½ × ٥/٢٠) = ٨٧٥ نقطة.",
+        },
+      },
+      {
+        text: {
+          en: "A wrong answer or no answer gets 0 — no points are ever taken away.",
+          ar: "الإجابة الغلط أو اللي مجاوبش ياخد صفر، ومفيش نقط بتتخصم أبدًا.",
+        },
+      },
+      {
+        text: {
+          en: "Time is measured by the laptop from the moment the answers appear, so a slow phone doesn't lose points.",
+          ar: "الوقت بيتحسب على اللابتوب من لحظة ما الإجابات تظهر، فالموبايل البطيء مش بيخسّر صاحبه.",
+        },
+      },
+      {
+        text: {
+          en: "Team score = the average of its members' scores, so a big team doesn't win just by being bigger.",
+          ar: "نقط الفريق = متوسط نقط أعضاؤه، علشان الفريق الكبير ميكسبش لمجرد إنه عدده أكتر.",
+        },
+      },
+      {
+        text: {
+          en: "Equal scores share the same place on the leaderboard.",
+          ar: "اللي نقطهم متساوية بياخدوا نفس المركز في لوحة الصدارة.",
+        },
+      },
+    ],
   },
   {
     id: "editor",

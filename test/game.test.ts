@@ -10,6 +10,29 @@ const quiz = normalizeQuiz({
   ],
 });
 
+describe("finishing early", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it("ends mid-question, keeps answers already given, and goes to the podium", () => {
+    const finished = vi.fn();
+    const g = new Game(quiz, { readyMs: 1000, onFinish: finished });
+    g.join({ playerId: "p-aaaaaa", name: "Mina" });
+    g.join({ playerId: "p-bbbbbb", name: "Mariam" });
+    g.next(); // ready q1
+    vi.advanceTimersByTime(1000);
+    g.answer("p-aaaaaa", 0, 1); // correct, instant
+    g.finishNow(); // Mariam hasn't answered yet
+    expect(g.phase).toBe("podium");
+    expect(finished).toHaveBeenCalledOnce();
+    expect(g.ranking().map((r) => [r.name, r.score])).toEqual([["Mina", 1000], ["Mariam", 0]]);
+    vi.advanceTimersByTime(60_000); // the question timer must not fire after finishing
+    expect(g.phase).toBe("podium");
+    g.finishNow(); // idempotent
+    expect(finished).toHaveBeenCalledOnce();
+  });
+});
+
 describe("LAN game", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
@@ -48,6 +71,6 @@ describe("LAN game", () => {
     expect(g.phase).toBe("podium");
     expect(g.ranking().map((r) => r.name)).toEqual(["Mina", "Mariam"]);
     expect(g.playerView("p-bbbbbb")!.me.rank).toBe(2);
-    expect(g.teamRanking()).toEqual([{ team: "Blue", score: 750, members: 1, rank: 1 }]);
+    expect(g.teamRanking()).toEqual([{ team: "Blue", score: 750, prevScore: 750, members: 1, rank: 1 }]);
   });
 });

@@ -108,6 +108,7 @@ function attachSocketHandlers(socket: Socket) {
       if (isHost && game) fn(game, arg);
     });
   hostAction("host:next", (g) => g.next());
+  hostAction("host:finish", (g) => g.finishNow());
   hostAction("host:kick", (g, id) => id && g.kick(id));
   hostAction("host:end", (g) => {
     g.dispose();
