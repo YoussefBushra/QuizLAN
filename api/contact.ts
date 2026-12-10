@@ -5,7 +5,7 @@
  *   CONTACT_TO_EMAIL    where messages are delivered (your inbox)
  *   CONTACT_FROM_EMAIL  optional sender, e.g. "Church Quiz <hello@your-domain.com>"
  */
-import { handleContact } from "../src/lib/contact";
+import { handleContact } from "../src/lib/contact.js";
 
 export async function POST(request: Request): Promise<Response> {
   return handleContact(request, {
