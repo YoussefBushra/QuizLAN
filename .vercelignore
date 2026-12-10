@@ -1,0 +1,12 @@
+# Allow-list: upload only what the website build (npm run build:static) needs.
+/*
+!/src
+!/api
+!/public
+!/scripts
+!/package.json
+!/package-lock.json
+!/next.config.mjs
+!/next-env.d.ts
+!/tsconfig.json
+!/vercel.json
