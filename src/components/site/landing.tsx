@@ -33,7 +33,7 @@ const TILE_BG = ["bg-tile-0", "bg-tile-1", "bg-tile-2", "bg-tile-3"];
 const TEXT = {
   ar: {
     nav: { features: "المميزات", steps: "إزاي تستخدمه", download: "التنزيل", guide: "الدليل", contact: "تواصل معانا" },
-    title: "KahootBP",
+    title: "QuizLAN",
     tagline: "مسابقات تفاعلية زي كاهوت لأي مجموعة — المتسابقين بيجاوبوا من موبايلاتهم، ومن غير ما تحتاج إنترنت.",
     guide: "اقرأ الدليل",
     featuresTitle: "كل اللي محتاجه لمسابقة ناجحة",
@@ -51,7 +51,7 @@ const TEXT = {
       { icon: Laptop, t: "نزّل البرنامج على اللابتوب", d: "مرة واحدة بس محتاجة إنترنت. بعد كده البرنامج بيشتغل من غيره خالص." },
       { icon: Wifi, t: "افتح هوت سبوت من موبايلك", d: "من إعدادات الموبايل شغّل «نقطة الاتصال». ممكن تقفل الداتا، مش هنحتاجها." },
       { icon: Projector, t: "وصّل اللابتوب بالشبكة والبروجكتور", d: "خلي اللابتوب على نفس الهوت سبوت، ووصّله بالبروجكتور أو الشاشة." },
-      { icon: MonitorPlay, t: "افتح «KahootBP» واختار مسابقة", d: "اضغط «ابدأ مسابقة مباشرة» واختار المسابقة. هيظهر كود QR كبير على الشاشة." },
+      { icon: MonitorPlay, t: "افتح «QuizLAN» واختار مسابقة", d: "اضغط «ابدأ مسابقة مباشرة» واختار المسابقة. هيظهر كود QR كبير على الشاشة." },
       { icon: QrCode, t: "المتسابقين يدخلوا من موبايلاتهم", d: "يتصلوا بنفس الهوت سبوت، يعملوا سكان للكود، يكتبوا أساميهم ويضغطوا «انضم»." },
       { icon: Trophy, t: "اضغط «ابدأ» واستمتعوا!", d: "كل سؤال بيظهر على الشاشة، والمتسابقين يختاروا اللون الصح من موبايلاتهم. الأسرع بياخد نقط أكتر." },
     ],
@@ -84,7 +84,7 @@ const TEXT = {
   },
   en: {
     nav: { features: "Features", steps: "How to use", download: "Download", guide: "Guide", contact: "Contact" },
-    title: "KahootBP",
+    title: "QuizLAN",
     tagline: "Kahoot-style live quizzes for any group — players answer from their phones, no internet needed.",
     guide: "Read the guide",
     featuresTitle: "Everything you need for a great quiz",
@@ -102,7 +102,7 @@ const TEXT = {
       { icon: Laptop, t: "Install the app on the laptop", d: "Internet is needed only once, to download. After that it works fully offline." },
       { icon: Wifi, t: "Turn on a hotspot on your phone", d: "In your phone's settings switch on “Hotspot”. Mobile data can stay off." },
       { icon: Projector, t: "Connect the laptop to it and to the projector", d: "Put the laptop on the same hotspot, and plug it into the projector or TV." },
-      { icon: MonitorPlay, t: "Open KahootBP and choose a quiz", d: "Click “Host a live game” and pick a quiz. A big QR code appears on screen." },
+      { icon: MonitorPlay, t: "Open QuizLAN and choose a quiz", d: "Click “Host a live game” and pick a quiz. A big QR code appears on screen." },
       { icon: QrCode, t: "Players join from their phones", d: "They join the same hotspot, scan the code, type their name and tap “Join”." },
       { icon: Trophy, t: "Press “Start” and enjoy!", d: "Each question shows on the screen; players tap the right colour. Faster answers score more." },
     ],

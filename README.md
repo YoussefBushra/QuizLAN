@@ -1,4 +1,4 @@
-# KahootBP — Kahoot-style competitions without internet
+# QuizLAN — Kahoot-style competitions without internet
 
 A live quiz game for groups — classrooms, clubs, events, family nights (10–20+ players in one room) — that needs **no internet**.
 The laptop runs the quiz on the projector; players answer on their phones over a local Wi-Fi or a phone hotspot.
@@ -10,8 +10,8 @@ The laptop runs the quiz on the projector; players answer on their phones over a
 
 ## For users (no technical knowledge needed)
 
-1. Open the **KahootBP website** and click **Download for Windows** or **Download for Mac**.
-2. Install it, then open **KahootBP** from the desktop or Applications.
+1. Open the **QuizLAN website** and click **Download for Windows** or **Download for Mac**.
+2. Install it, then open **QuizLAN** from the desktop or Applications.
    The first time, Windows may say *"Windows protected your PC"*: click **More info → Run anyway**.
    On a Mac, right-click the app → **Open** the first time.
 3. Read **How to use** on the website, or press **F1** in the app. It covers the hotspot, running a quiz and writing questions, in Arabic and English.
@@ -32,7 +32,7 @@ The form on the home page posts to a small Vercel function (`api/contact.ts`) th
 2. In Vercel → your project → **Settings → Environment Variables**, add:
    - `RESEND_API_KEY` — the key from Resend
    - `CONTACT_TO_EMAIL` — the inbox that should receive messages (with Resend's test sender this must be the email you signed up with)
-   - `CONTACT_FROM_EMAIL` *(optional)* — e.g. `KahootBP <hello@your-domain.com>` once you verify a domain in Resend
+   - `CONTACT_FROM_EMAIL` *(optional)* — e.g. `QuizLAN <hello@your-domain.com>` once you verify a domain in Resend
 3. Redeploy. Until these are set, the form politely says it couldn't send.
 
 Replies go straight to the visitor (their address is set as *reply-to*). Bots are filtered with a hidden field and a minimum fill time.
@@ -40,7 +40,7 @@ Replies go straight to the visitor (their address is set as *reply-to*). Bots ar
 ### Desktop installers (GitHub Releases)
 1. Bump `"version"` in `package.json` (e.g. `1.0.1`) when you release an update.
 2. On GitHub: **Actions → Release desktop app → Run workflow**.
-   This builds `KahootBP-Setup.exe` (Windows) and `KahootBP-mac-arm64.dmg` / `KahootBP-mac-x64.dmg` (Mac)
+   This builds `QuizLAN-Setup.exe` (Windows) and `QuizLAN-mac-arm64.dmg` / `QuizLAN-mac-x64.dmg` (Mac)
    and publishes them as the latest release. The website's download buttons always point to the latest release.
 3. The apps are not code-signed (free), so users see a one-time warning; the guide explains it.
 

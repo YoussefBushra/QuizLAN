@@ -1,6 +1,6 @@
 {
-  "name": "KahootBP",
-  "short_name": "KahootBP",
+  "name": "QuizLAN",
+  "short_name": "QuizLAN",
   "description": "Live quiz competitions — no internet needed.",
   "start_url": "./",
   "scope": "./",

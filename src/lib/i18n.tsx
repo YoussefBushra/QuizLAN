@@ -6,7 +6,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 const en = {
-  appName: "KahootBP",
+  appName: "QuizLAN",
   tagline: "Live quiz competitions — no internet needed",
   language: "العربية",
   // home
@@ -126,7 +126,7 @@ export type MessageKey = keyof Messages;
 
 /** Egyptian Arabic — friendly but professional, as people actually speak. */
 const ar: Messages = {
-  appName: "KahootBP",
+  appName: "QuizLAN",
   tagline: "مسابقات تفاعلية — من غير إنترنت",
   language: "English",
   homeHostTitle: "ابدأ مسابقة مباشرة",

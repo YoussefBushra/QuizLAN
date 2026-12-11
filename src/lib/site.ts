@@ -7,7 +7,7 @@ export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 const latest = (file: string) => `${REPO_URL}/releases/latest/download/${file}`;
 
 export const DOWNLOADS = {
-  windows: latest("KahootBP-Setup.exe"),
-  macArm: latest("KahootBP-mac-arm64.dmg"),
-  macIntel: latest("KahootBP-mac-x64.dmg"),
+  windows: latest("QuizLAN-Setup.exe"),
+  macArm: latest("QuizLAN-mac-arm64.dmg"),
+  macIntel: latest("QuizLAN-mac-x64.dmg"),
 } as const;

@@ -1,6 +1,6 @@
 /**
  * Desktop app: starts the quiz server inside the app and shows it in a window.
- * No Node.js install, no terminal — hosts just double-click "KahootBP".
+ * No Node.js install, no terminal — hosts just double-click "QuizLAN".
  */
 import path from "node:path";
 import { app, BrowserWindow, Menu, dialog, shell, type MenuItemConstructorOptions } from "electron";
@@ -76,7 +76,7 @@ async function boot() {
       dev: false,
     });
   } catch (e) {
-    dialog.showErrorBox("KahootBP could not start", (e as Error).message);
+    dialog.showErrorBox("QuizLAN could not start", (e as Error).message);
     app.quit();
     return;
   }
@@ -87,7 +87,7 @@ async function boot() {
     height: 800,
     minWidth: 900,
     minHeight: 600,
-    title: "KahootBP",
+    title: "QuizLAN",
     backgroundColor: "#2a1458",
     icon: path.join(app.getAppPath(), "build", "icon.png"),
     show: false,

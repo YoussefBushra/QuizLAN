@@ -1,6 +1,6 @@
 {
-  "name": "kahootbp",
-  "version": "1.1.0",
+  "name": "quizlan",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "tsx watch --ignore ./data --ignore ./.next server.ts",
@@ -57,7 +57,7 @@
     "vitest": "^5.0.5"
   },
   "description": "Offline Kahoot-style quiz for group competitions on a local network",
-  "productName": "KahootBP",
+  "productName": "QuizLAN",
   "author": "Youssef Bushra",
   "main": "dist-electron/main.js"
 }

@@ -26,7 +26,7 @@ export interface DocSection {
   warning?: L;
 }
 
-export const DOCS_TITLE: L = { en: "How to use KahootBP", ar: "إزاي تستخدم KahootBP" };
+export const DOCS_TITLE: L = { en: "How to use QuizLAN", ar: "إزاي تستخدم QuizLAN" };
 
 export const DOCS_INTRO: L = {
   en: "A step-by-step guide to running a live quiz — no technical knowledge needed. You only need internet once, to download the app.",
@@ -83,8 +83,8 @@ export const DOCS: DocSection[] = [
           },
           {
             text: {
-              en: "Open the downloaded file “KahootBP-Setup.exe”.",
-              ar: "افتح الملف اللي نزل، اسمه «KahootBP-Setup.exe».",
+              en: "Open the downloaded file “QuizLAN-Setup.exe”.",
+              ar: "افتح الملف اللي نزل، اسمه «QuizLAN-Setup.exe».",
             },
           },
           {
@@ -100,8 +100,8 @@ export const DOCS: DocSection[] = [
           { text: { en: "Click “Install”, then “Finish”.", ar: "اضغط «Install» وبعدين «Finish»." } },
           {
             text: {
-              en: "Open “KahootBP” from the desktop icon or the Start menu.",
-              ar: "افتح «KahootBP» من الأيقونة اللي على سطح المكتب أو من قايمة Start.",
+              en: "Open “QuizLAN” from the desktop icon or the Start menu.",
+              ar: "افتح «QuizLAN» من الأيقونة اللي على سطح المكتب أو من قايمة Start.",
             },
           },
         ],
@@ -121,14 +121,14 @@ export const DOCS: DocSection[] = [
           },
           {
             text: {
-              en: "Open the downloaded file and drag “KahootBP” into the Applications folder.",
-              ar: "افتح الملف اللي نزل واسحب «KahootBP» لفولدر Applications.",
+              en: "Open the downloaded file and drag “QuizLAN” into the Applications folder.",
+              ar: "افتح الملف اللي نزل واسحب «QuizLAN» لفولدر Applications.",
             },
           },
           {
             text: {
-              en: "The first time only: right-click “KahootBP” in Applications → Open → Open.",
-              ar: "أول مرة بس: اعمل كليك يمين على «KahootBP» في Applications واختار Open وبعدين Open تاني.",
+              en: "The first time only: right-click “QuizLAN” in Applications → Open → Open.",
+              ar: "أول مرة بس: اعمل كليك يمين على «QuizLAN» في Applications واختار Open وبعدين Open تاني.",
             },
             note: {
               en: "If the Mac still refuses: System Settings → Privacy & Security → scroll down → “Open Anyway”.",
@@ -191,7 +191,7 @@ export const DOCS: DocSection[] = [
         steps: [
           {
             text: {
-              en: "Connect the laptop to this Wi-Fi, then open KahootBP.",
+              en: "Connect the laptop to this Wi-Fi, then open QuizLAN.",
               ar: "وصّل اللابتوب بالشبكة دي، وبعدين افتح البرنامج.",
             },
           },
@@ -222,7 +222,7 @@ export const DOCS: DocSection[] = [
     steps: [
       {
         text: {
-          en: "In KahootBP click “Host a live game” and choose a quiz. Press F11 for fullscreen on the projector.",
+          en: "In QuizLAN click “Host a live game” and choose a quiz. Press F11 for fullscreen on the projector.",
           ar: "في البرنامج اضغط «ابدأ مسابقة مباشرة» واختار المسابقة. دوس F11 علشان تملا الشاشة على البروجكتور.",
         },
       },

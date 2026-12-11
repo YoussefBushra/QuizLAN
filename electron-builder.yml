@@ -1,7 +1,7 @@
 # Desktop installers for the host laptop (Windows .exe, macOS .dmg).
-appId: org.kahootbp.app
-productName: KahootBP
-copyright: KahootBP
+appId: org.quizlan.app
+productName: QuizLAN
+copyright: QuizLAN
 directories:
   output: release
   buildResources: build
@@ -34,11 +34,11 @@ nsis:
   allowToChangeInstallationDirectory: false
   createDesktopShortcut: always
   createStartMenuShortcut: true
-  shortcutName: KahootBP
+  shortcutName: QuizLAN
   include: build/installer.nsh
-  artifactName: KahootBP-Setup.${ext}
+  artifactName: QuizLAN-Setup.${ext}
 mac:
-  # One .dmg per chip (built on matching GitHub runners): KahootBP-mac-arm64.dmg / KahootBP-mac-x64.dmg
+  # One .dmg per chip (built on matching GitHub runners): QuizLAN-mac-arm64.dmg / QuizLAN-mac-x64.dmg
   target: [dmg]
   category: public.app-category.education
   icon: build/icon.png
@@ -47,13 +47,13 @@ mac:
   identity: "-"
   hardenedRuntime: false
   gatekeeperAssess: false
-  artifactName: KahootBP-mac-${arch}.${ext}
+  artifactName: QuizLAN-mac-${arch}.${ext}
 dmg:
-  title: KahootBP
+  title: QuizLAN
 linux:
   target: [AppImage]
   category: Education
-  artifactName: KahootBP.${ext}
+  artifactName: QuizLAN.${ext}
 publish:
   provider: github
   owner: YoussefBushra

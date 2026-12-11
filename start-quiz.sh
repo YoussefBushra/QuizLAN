@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KahootBP - start on macOS/Linux. Needs Node.js 20+.
+# QuizLAN - start on macOS/Linux. Needs Node.js 20+.
 set -e
 cd "$(dirname "$0")"
 [ -d node_modules ] || npm install

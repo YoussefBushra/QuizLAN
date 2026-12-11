@@ -16,7 +16,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const isSite = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 export const metadata: Metadata = {
-  title: isSite ? "KahootBP — مسابقات تفاعلية من غير إنترنت" : "KahootBP",
+  title: isSite ? "QuizLAN — مسابقات تفاعلية من غير إنترنت" : "QuizLAN",
   description: isSite
     ? "برنامج مجاني لمسابقات تفاعلية زي كاهوت: المتسابقين بيجاوبوا من موبايلاتهم على واي فاي محلي، من غير إنترنت."
     : "Live quiz competitions — works without internet.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     shortcut: `${base}/favicon.ico`,
     apple: `${base}/apple-touch-icon.png`,
   },
-  appleWebApp: { capable: true, title: isSite ? "KahootBP" : "KahootBP", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: isSite ? "QuizLAN" : "QuizLAN", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

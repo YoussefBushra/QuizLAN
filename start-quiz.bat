@@ -1,5 +1,5 @@
 @echo off
-REM KahootBP - double-click to start (Windows). Needs Node.js 20+ installed once from nodejs.org.
+REM QuizLAN - double-click to start (Windows). Needs Node.js 20+ installed once from nodejs.org.
 cd /d "%~dp0"
 if not exist node_modules (
   echo Installing for the first time, please wait...

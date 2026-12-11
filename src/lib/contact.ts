@@ -73,10 +73,10 @@ export async function sendContactEmail(
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: cfg.from || "KahootBP <onboarding@resend.dev>",
+        from: cfg.from || "QuizLAN <onboarding@resend.dev>",
         to: [cfg.to],
         reply_to: input.email,
-        subject: `[KahootBP] ${TOPIC_LABEL[input.topic]} من ${input.name}`,
+        subject: `[QuizLAN] ${TOPIC_LABEL[input.topic]} من ${input.name}`,
         text,
       }),
     });
