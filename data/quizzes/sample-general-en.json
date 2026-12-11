@@ -1,0 +1,15 @@
+{
+  "id": "sample-general-en",
+  "title": "General Knowledge — Sample Quiz",
+  "description": "A short sample quiz to try the app. Edit it or make your own in the editor.",
+  "updatedAt": 1767225600000,
+  "questions": [
+    { "id": "q1", "text": "What is the largest planet in our solar system?", "choices": ["Earth", "Saturn", "Jupiter", "Mars"], "correct": 2, "seconds": 20, "points": 1000 },
+    { "id": "q2", "text": "How many continents are there?", "choices": ["5", "6", "7", "8"], "correct": 2, "seconds": 15, "points": 1000 },
+    { "id": "q3", "text": "Which animal is the tallest in the world?", "choices": ["Elephant", "Giraffe", "Camel", "Horse"], "correct": 1, "seconds": 15, "points": 1000 },
+    { "id": "q4", "text": "Water boils at 100 °C at sea level.", "choices": ["True", "False"], "correct": 0, "seconds": 10, "points": 1000 },
+    { "id": "q5", "text": "Which is the longest river in Africa?", "choices": ["Congo", "Niger", "Zambezi", "Nile"], "correct": 3, "seconds": 20, "points": 1000 },
+    { "id": "q6", "text": "How many minutes are in one hour?", "choices": ["30", "60", "90", "100"], "correct": 1, "seconds": 10, "points": 1000 },
+    { "id": "q7", "text": "Which colour do you get by mixing blue and yellow?", "choices": ["Green", "Purple", "Orange", "Brown"], "correct": 0, "seconds": 15, "points": 2000 }
+  ]
+}

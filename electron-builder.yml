@@ -1,7 +1,7 @@
 # Desktop installers for the host laptop (Windows .exe, macOS .dmg).
-appId: org.churchquiz.app
-productName: Church Quiz
-copyright: Church Quiz
+appId: org.kahootbp.app
+productName: KahootBP
+copyright: KahootBP
 directories:
   output: release
   buildResources: build
@@ -34,11 +34,11 @@ nsis:
   allowToChangeInstallationDirectory: false
   createDesktopShortcut: always
   createStartMenuShortcut: true
-  shortcutName: Church Quiz
+  shortcutName: KahootBP
   include: build/installer.nsh
-  artifactName: Church-Quiz-Setup.${ext}
+  artifactName: KahootBP-Setup.${ext}
 mac:
-  # One .dmg per chip (built on matching GitHub runners): Church-Quiz-mac-arm64.dmg / Church-Quiz-mac-x64.dmg
+  # One .dmg per chip (built on matching GitHub runners): KahootBP-mac-arm64.dmg / KahootBP-mac-x64.dmg
   target: [dmg]
   category: public.app-category.education
   icon: build/icon.png
@@ -47,13 +47,13 @@ mac:
   identity: "-"
   hardenedRuntime: false
   gatekeeperAssess: false
-  artifactName: Church-Quiz-mac-${arch}.${ext}
+  artifactName: KahootBP-mac-${arch}.${ext}
 dmg:
-  title: Church Quiz
+  title: KahootBP
 linux:
   target: [AppImage]
   category: Education
-  artifactName: Church-Quiz.${ext}
+  artifactName: KahootBP.${ext}
 publish:
   provider: github
   owner: YoussefBushra

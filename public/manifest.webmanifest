@@ -1,7 +1,7 @@
 {
-  "name": "Church Quiz",
-  "short_name": "Church Quiz",
-  "description": "Live quiz competitions for church — no internet needed.",
+  "name": "KahootBP",
+  "short_name": "KahootBP",
+  "description": "Live quiz competitions — no internet needed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

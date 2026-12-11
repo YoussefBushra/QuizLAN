@@ -3,7 +3,7 @@
  * Configure in Vercel → Project → Settings → Environment Variables:
  *   RESEND_API_KEY      API key from https://resend.com (free tier is enough)
  *   CONTACT_TO_EMAIL    where messages are delivered (your inbox)
- *   CONTACT_FROM_EMAIL  optional sender, e.g. "Church Quiz <hello@your-domain.com>"
+ *   CONTACT_FROM_EMAIL  optional sender, e.g. "KahootBP <hello@your-domain.com>"
  */
 import { handleContact } from "../src/lib/contact.js";
 

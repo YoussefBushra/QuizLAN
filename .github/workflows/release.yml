@@ -23,7 +23,7 @@ jobs:
             echo "Release v$VERSION already exists"
           else
             gh release create "v$VERSION" --target "$GITHUB_SHA" --title "$VERSION" \
-              --notes "Church Quiz $VERSION — download the installer for your computer below."
+              --notes "KahootBP $VERSION — download the installer for your computer below."
           fi
   build:
     needs: prepare

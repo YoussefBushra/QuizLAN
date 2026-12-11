@@ -33,8 +33,8 @@ const TILE_BG = ["bg-tile-0", "bg-tile-1", "bg-tile-2", "bg-tile-3"];
 const TEXT = {
   ar: {
     nav: { features: "المميزات", steps: "إزاي تستخدمه", download: "التنزيل", guide: "الدليل", contact: "تواصل معانا" },
-    title: "مسابقات الكنيسة",
-    tagline: "مسابقات تفاعلية زي كاهوت لخدمتك — المتسابقين بيجاوبوا من موبايلاتهم، ومن غير ما تحتاج إنترنت.",
+    title: "KahootBP",
+    tagline: "مسابقات تفاعلية زي كاهوت لأي مجموعة — المتسابقين بيجاوبوا من موبايلاتهم، ومن غير ما تحتاج إنترنت.",
     guide: "اقرأ الدليل",
     featuresTitle: "كل اللي محتاجه لمسابقة ناجحة",
     features: [
@@ -51,7 +51,7 @@ const TEXT = {
       { icon: Laptop, t: "نزّل البرنامج على اللابتوب", d: "مرة واحدة بس محتاجة إنترنت. بعد كده البرنامج بيشتغل من غيره خالص." },
       { icon: Wifi, t: "افتح هوت سبوت من موبايلك", d: "من إعدادات الموبايل شغّل «نقطة الاتصال». ممكن تقفل الداتا، مش هنحتاجها." },
       { icon: Projector, t: "وصّل اللابتوب بالشبكة والبروجكتور", d: "خلي اللابتوب على نفس الهوت سبوت، ووصّله بالبروجكتور أو الشاشة." },
-      { icon: MonitorPlay, t: "افتح «مسابقات الكنيسة» واختار مسابقة", d: "اضغط «ابدأ مسابقة مباشرة» واختار المسابقة. هيظهر كود QR كبير على الشاشة." },
+      { icon: MonitorPlay, t: "افتح «KahootBP» واختار مسابقة", d: "اضغط «ابدأ مسابقة مباشرة» واختار المسابقة. هيظهر كود QR كبير على الشاشة." },
       { icon: QrCode, t: "المتسابقين يدخلوا من موبايلاتهم", d: "يتصلوا بنفس الهوت سبوت، يعملوا سكان للكود، يكتبوا أساميهم ويضغطوا «انضم»." },
       { icon: Trophy, t: "اضغط «ابدأ» واستمتعوا!", d: "كل سؤال بيظهر على الشاشة، والمتسابقين يختاروا اللون الصح من موبايلاتهم. الأسرع بياخد نقط أكتر." },
     ],
@@ -80,12 +80,12 @@ const TEXT = {
     ],
     contactTitle: "تواصل معانا",
     contactSub: "عندك سؤال أو اقتراح أو قابلتك مشكلة؟ ابعتلنا وهنرد عليك في أقرب وقت.",
-    footer: "معمول بحب لخدّام الكنيسة · مجاني ومفتوح المصدر",
+    footer: "معمول بحب · مجاني ومفتوح المصدر",
   },
   en: {
     nav: { features: "Features", steps: "How to use", download: "Download", guide: "Guide", contact: "Contact" },
-    title: "Church Quiz",
-    tagline: "Kahoot-style live quizzes for your church — players answer from their phones, no internet needed.",
+    title: "KahootBP",
+    tagline: "Kahoot-style live quizzes for any group — players answer from their phones, no internet needed.",
     guide: "Read the guide",
     featuresTitle: "Everything you need for a great quiz",
     features: [
@@ -102,7 +102,7 @@ const TEXT = {
       { icon: Laptop, t: "Install the app on the laptop", d: "Internet is needed only once, to download. After that it works fully offline." },
       { icon: Wifi, t: "Turn on a hotspot on your phone", d: "In your phone's settings switch on “Hotspot”. Mobile data can stay off." },
       { icon: Projector, t: "Connect the laptop to it and to the projector", d: "Put the laptop on the same hotspot, and plug it into the projector or TV." },
-      { icon: MonitorPlay, t: "Open Church Quiz and choose a quiz", d: "Click “Host a live game” and pick a quiz. A big QR code appears on screen." },
+      { icon: MonitorPlay, t: "Open KahootBP and choose a quiz", d: "Click “Host a live game” and pick a quiz. A big QR code appears on screen." },
       { icon: QrCode, t: "Players join from their phones", d: "They join the same hotspot, scan the code, type their name and tap “Join”." },
       { icon: Trophy, t: "Press “Start” and enjoy!", d: "Each question shows on the screen; players tap the right colour. Faster answers score more." },
     ],
@@ -131,7 +131,7 @@ const TEXT = {
     ],
     contactTitle: "Contact us",
     contactSub: "A question, an idea, or a problem? Send us a message and we'll get back to you soon.",
-    footer: "Made with love for church servants · Free & open source",
+    footer: "Made with love · Free & open source",
   },
 };
 

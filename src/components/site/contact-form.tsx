@@ -15,7 +15,7 @@ const TEXT = {
     name: "اسمك",
     email: "إيميلك",
     emailHint: "علشان نقدر نرد عليك",
-    church: "الكنيسة (اختياري)",
+    org: "المكان أو الجهة (اختياري)",
     topic: "الموضوع",
     topics: { question: "سؤال", suggestion: "اقتراح", problem: "مشكلة", other: "حاجة تانية" } as Record<Topic, string>,
     message: "رسالتك",
@@ -37,7 +37,7 @@ const TEXT = {
     name: "Your name",
     email: "Your email",
     emailHint: "So we can reply to you",
-    church: "Church (optional)",
+    org: "School / organization (optional)",
     topic: "Topic",
     topics: { question: "Question", suggestion: "Suggestion", problem: "Problem", other: "Something else" } as Record<Topic, string>,
     message: "Your message",
@@ -57,7 +57,7 @@ const TEXT = {
   },
 };
 
-const empty = { name: "", email: "", church: "", topic: "question" as Topic, message: "", website: "" };
+const empty = { name: "", email: "", org: "", topic: "question" as Topic, message: "", website: "" };
 
 export function ContactForm({ className }: { className?: string }) {
   const { lang } = useI18n();
@@ -143,8 +143,8 @@ export function ContactForm({ className }: { className?: string }) {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="c-church">{tx.church}</Label>
-          <Input id="c-church" maxLength={100} value={form.church} onChange={set("church")} />
+          <Label htmlFor="c-org">{tx.org}</Label>
+          <Input id="c-org" maxLength={100} value={form.org} onChange={set("org")} />
         </div>
         <div className="grid gap-2">
           <Label>{tx.topic}</Label>

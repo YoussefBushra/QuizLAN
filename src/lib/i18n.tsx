@@ -6,8 +6,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 const en = {
-  appName: "Church Quiz",
-  tagline: "Live quiz competitions for church — no internet needed",
+  appName: "KahootBP",
+  tagline: "Live quiz competitions — no internet needed",
   language: "العربية",
   // home
   homeHostTitle: "Host a live game",
@@ -124,10 +124,10 @@ const en = {
 export type Messages = typeof en;
 export type MessageKey = keyof Messages;
 
-/** Egyptian Arabic — friendly but professional, as servants actually speak. */
+/** Egyptian Arabic — friendly but professional, as people actually speak. */
 const ar: Messages = {
-  appName: "مسابقات الكنيسة",
-  tagline: "مسابقات تفاعلية للكنيسة — من غير إنترنت",
+  appName: "KahootBP",
+  tagline: "مسابقات تفاعلية — من غير إنترنت",
   language: "English",
   homeHostTitle: "ابدأ مسابقة مباشرة",
   homeHostDesc: "دي شاشة البروجكتور. المتسابقين بيدخلوا من موبايلاتهم على نفس الواي فاي.",

@@ -9,7 +9,7 @@ export type Topic = (typeof TOPICS)[number];
 export interface ContactInput {
   name: string;
   email: string;
-  church?: string;
+  org?: string;
   topic: Topic;
   message: string;
   /** Honeypot: real people leave it empty. */
@@ -27,7 +27,7 @@ export function validateContact(raw: unknown): { ok: true; value: ContactInput; 
   const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   const name = str(r.name, 80);
   const email = str(r.email, 120);
-  const church = str(r.church, 100);
+  const org = str(r.org, 100);
   const message = str(r.message, 4000);
   const topic = (TOPICS as readonly string[]).includes(String(r.topic)) ? (r.topic as Topic) : null;
   if (name.length < 2) return { ok: false, error: "invalid_name" };
@@ -35,7 +35,7 @@ export function validateContact(raw: unknown): { ok: true; value: ContactInput; 
   if (!topic) return { ok: false, error: "invalid_topic" };
   if (message.length < 10) return { ok: false, error: "invalid_message" };
   const spam = str(r.website, 200) !== "" || (typeof r.elapsedMs === "number" && r.elapsedMs < 2500);
-  return { ok: true, value: { name, email, church: church || undefined, topic, message }, spam };
+  return { ok: true, value: { name, email, org: org || undefined, topic, message }, spam };
 }
 
 const TOPIC_LABEL: Record<Topic, string> = {
@@ -61,7 +61,7 @@ export async function sendContactEmail(
   const text = [
     `الاسم: ${input.name}`,
     `الإيميل: ${input.email}`,
-    input.church ? `الكنيسة: ${input.church}` : null,
+    input.org ? `الجهة: ${input.org}` : null,
     `النوع: ${TOPIC_LABEL[input.topic]}`,
     "",
     input.message,
@@ -73,10 +73,10 @@ export async function sendContactEmail(
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: cfg.from || "Church Quiz <onboarding@resend.dev>",
+        from: cfg.from || "KahootBP <onboarding@resend.dev>",
         to: [cfg.to],
         reply_to: input.email,
-        subject: `[مسابقات الكنيسة] ${TOPIC_LABEL[input.topic]} من ${input.name}`,
+        subject: `[KahootBP] ${TOPIC_LABEL[input.topic]} من ${input.name}`,
         text,
       }),
     });

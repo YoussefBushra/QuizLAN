@@ -1,5 +1,5 @@
 /**
- * Church Quiz server: one process on the host laptop that serves
+ * KahootBP server: one process on the host laptop that serves
  *  - the Next.js UI (host screen, player page, editor, offline team app),
  *  - a small JSON API (quizzes, results),
  *  - Socket.IO for the live LAN game.
@@ -246,7 +246,7 @@ export async function startServer(opts: StartOptions = {}): Promise<RunningServe
 
   if (opts.log !== false) {
     const info = serverInfo();
-    console.log("\n  ✝  Church Quiz is running\n");
+    console.log("\n  KahootBP is running\n");
     console.log(`  Host screen (this laptop):  http://localhost:${port}/host`);
     console.log(`  Quiz editor:                http://localhost:${port}/editor`);
     for (const u of info.urls) console.log(`  Players join at:            ${u}/play`);
